@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lownbo"
+version = "0.1.0"
+description = "Low-N Bayesian optimization and active-learning guardrails for protein engineering: space-filling fallback, LOO-R2 learnability gates, zero-variance block stripping, ParEGO multi-objective, and two-wave regional recombination"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["protein-engineering", "bayesian-optimization", "active-learning", "directed-evolution", "gaussian-process", "epistasis", "python"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["numpy>=1.23", "scipy>=1.10", "scikit-learn>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/polyketide/lownbo"
+Repository = "https://github.com/polyketide/lownbo"
+Issues = "https://github.com/polyketide/lownbo/issues"
+
+[project.scripts]
+lownbo = "lownbo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lownbo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
