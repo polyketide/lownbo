@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "mode": "GP+ei",
+  "objective": "maximize",
+  "suggestions": [
+    {
+      "id": "A42V_S58T",
+      "acq": 0.0018,
+      "mu": 0.0753,
+      "sigma": 0.9471
+    },
+    {
+      "id": "T201V",
+      "acq": 0.0001,
+      "mu": -1.3944,
+      "sigma": 1.0961
+    },
+    {
+      "id": "D145N",
+      "acq": 0.0,
+      "mu": -0.867,
+      "sigma": 0.3962
+    },
+    {
+      "id": "F162W",
+      "acq": 0.0,
+      "mu": 1.7277,
+      "sigma": 0.0871
+    }
+  ],
+  "surrogate": {
+    "loo_r2": 0.926,
+    "predictive": true
+  },
+  "note": "surrogate is predictive (LOO R^2 > 0); suggestions balance exploitation and exploration"
+}

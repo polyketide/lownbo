@@ -14,6 +14,20 @@ low-sample campaigns report when they are exploring versus exploiting.
 
 *Generated offline by `lownbo.plot.write_campaign_svg()`.*
 
+## Quick Demo (Input → Command → Output)
+
+| Step | Clickable sample file(s) | Format & contents |
+| :--- | :--- | :--- |
+| **Input** | [`examples/demo/round1_campaign.json`](examples/demo/round1_campaign.json) | 12 measured Round-1 single-site enzyme variants (`observations`) + 10 unmeasured candidates (`candidates`) |
+| **Runner** | [`examples/demo/run_demo.sh`](examples/demo/run_demo.sh) | Reproducible active-learning batch selector script |
+| **Output** | [`examples/demo/round2_suggestions.json`](examples/demo/round2_suggestions.json) | Ranked Round-2 variant batch (`GP+ei`), predicted mean/SD, Expected Improvement, and surrogate `loo_r2` |
+
+```bash
+lownbo suggest examples/demo/round1_campaign.json --batch 4 --acq ei > examples/demo/round2_suggestions.json
+```
+
+![lownbo CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
 ## Guardrails & modules
 
 | Function | What it does | Guardrail (`flag, never fabricate`) |
