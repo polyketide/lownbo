@@ -28,6 +28,25 @@ lownbo suggest examples/demo/round1_campaign.json --batch 4 --acq ei > examples/
 
 ![lownbo CLI terminal run screenshot](examples/demo/terminal_demo.png)
 
+## Browser Workbench (Pyodide WASM + Mode B Offline HTML)
+
+Launch the zero-backend **4-Tab Low-N Protein Engineering Bayesian Optimization Workbench** at [`https://polyketide.github.io/lownbo/`](https://polyketide.github.io/lownbo/) (runs `numpy`, `scipy`, and `scikit-learn` inside Pyodide WASM in your browser, with instant build-time demo rendering, `EN / 日本語` toggle, and single-file **Mode B Offline HTML** export on every tab):
+
+![lownbo 4-tab Pyodide BO workbench preview](examples/demo/webapp_preview.png)
+
+| Tab | Modules | Interactive Features & Exports |
+| :--- | :--- | :--- |
+| **1. Round Suggestion & Learnability Gate** | `suggest_batch`, `feature_quality` | Drag-and-drop JSON/CSV (`examples/demo/round1_campaign.json`), `N < 5` & zero-variance guard presets, LOO-$R^2$ feature ablation SVG, mean-vs-uncertainty scatter SVG, ranked candidate table, CSV / SVG / Mode B HTML |
+| **2. Multi-Objective ParEGO** | `suggest_multiobjective` | Editable 2-objective JSON/CSV (Activity vs Stability), Dirichlet weight sampling, 2D Pareto frontier + ParEGO Top-$k$ SVG, CSV / SVG / Mode B HTML |
+| **3. Calibration & Regional Triage** | `calibration`, `regional_triage` | Predicted-vs-measured scatter SVG ($R^2$, Pearson $r$, Spearman $\rho$, RMSE) + regional hit-rate & fold-enrichment SVG, 1-click surviving-winner handoff to Tab 4 |
+| **4. Two-Wave Recombination** | `recombine_winners`, `apply_mutations` | WT sequence + winning single-mutants builder with WT-mismatch & same-position conflict checks, additive vs observed epistasis SVG, FASTA / CSV / SVG / Mode B HTML |
+
+Build the static site locally:
+
+```bash
+python3 tools/build_webapp.py --out ./site
+```
+
 ## Guardrails & modules
 
 | Function | What it does | Guardrail (`flag, never fabricate`) |
